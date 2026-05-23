@@ -1,92 +1,48 @@
-# Wallify — Django Setup Guide
+# Wallify
 
-## Folder structure you'll end up with
+**Wallify** is a clean, modern, community-driven wallpaper sharing application. It empowers creators to easily upload and categorize their work while allowing users to discover, save, rate, and engage with content in a seamless, ad-free environment.
 
-```
-wallify_django/          ← project root (run all commands from here)
-│
-├── manage.py
-├── requirements.txt
-│
-├── core/                ← Django project settings
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
-├── api/                 ← All your API routes + page views
-│   ├── views.py
-│   └── urls.py
-│
-├── templates/           ← Your HTML files (index.html, profile.html)
-│   ├── index.html
-│   └── profile.html
-│
-├── static/              ← Your CSS + JS files (UNTOUCHED)
-│   ├── css/
-│   │   ├── style.css
-│   │   ├── auth.css
-│   │   └── profile.css
-│   └── js/
-│       ├── script.js
-│       ├── auth.js
-│       ├── upload.js
-│       ├── save.js
-│       └── profile.js
-│
-├── category/            ← Copy your existing category/ folder here
-├── data.json            ← Copy your existing data.json here
-└── users.json           ← Copy your existing users.json here
-```
+## Key Features
 
----
+- **User Profiles & Social Graph:** Customizable profiles, user bios, avatars, and a robust Follow/Following system to keep up with favorite creators.
+- **Content Discovery & Categorization:** Wallpapers are organized by categories with a dynamic frontend grid.
+- **Engagement:** Users can Save wallpapers to their personal collection, drop Comments, and leave 1-to-5 star Ratings.
+- **Seamless Uploading:** Drag-and-drop or select file uploads with automatic thumbnail generation.
+- **Secure Authentication:** Single-click Google OAuth 2.0 login integration.
+- **Download System:** Direct, high-quality downloads of the full-resolution assets.
 
-## Step 1 — Copy your data files into the Django project
+## Tech Stack
 
-From your old Node project, copy these into `wallify_django/`:
+### Frontend
+- **HTML5/CSS3:** Vanilla web technologies with modern styling (CSS Variables, Flexbox, CSS Grid).
+- **Vanilla JavaScript (ES6+):** Modular scripts handling API fetching, modal states, UI rendering, and file uploads.
+- **Authentication:** Google Identity Services SDK.
 
-```
-category/       →   wallify_django/category/
-data.json       →   wallify_django/data.json
-users.json      →   wallify_django/users.json
-```
+### Backend
+- **Framework:** Python / Django (Recently migrated from Node.js/Express).
+- **API Architecture:** RESTful endpoints returning structured JSON.
+- **Data Persistence:** File-based lightweight storage (`data.json`, `users.json`, `comments.json`, `ratings.json`). No heavy relational database required for current scale, allowing ultra-fast local read/writes.
+- **Storage:** Local FileSystem storage for image assets (separated into `preview` and `full` resolutions).
 
----
+## Getting Started
 
-## Step 2 — Install Django
+### Prerequisites
+- Python 3.x
+- Django
 
-```bash
-pip install django
-```
+### Installation
 
----
-
-## Step 3 — Run the server
-
-```bash
-cd wallify_django
-python manage.py runserver 5000
-```
-
-That's it. Open http://localhost:5000 — everything works exactly as before.
-
----
-
-## What changed vs your Node project
-
-| Node (before)              | Django (now)                        |
-|----------------------------|-------------------------------------|
-| `server.js`                | `api/views.py`                      |
-| `express.static("public")` | `static/` folder + Django serves it |
-| `/category/` static route  | `MEDIA_URL` in settings.py          |
-| `data.json` in public/     | `data.json` at project root         |
-| `users.json` in public/    | `users.json` at project root        |
-| All API routes unchanged   | Same paths, same logic, Python      |
-
-## What did NOT change
-
-- All your CSS files — zero edits
-- All your JS files — zero edits  
-- data.json and users.json format — zero edits
-- category/ folder structure — zero edits
-- All API endpoint paths (/api/data, /upload, etc.) — zero edits
-- Your HTML structure — zero edits (only the CSS/JS link tags changed to use {% static %})
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   pip install django
+   ```
+3. Create a `.env` file in the root directory and add your Google Client ID:
+   ```env
+   GOOGLE_CLIENT_ID=your_google_client_id_here
+   ```
+4. Run the development server:
+   ```bash
+   python manage.py runserver
+   ```
+5. Open `http://localhost:8000` (or the port specified by Django) in your browser.
