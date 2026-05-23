@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+  <link rel="stylesheet" href="{% static 'css/comments.css' %}">
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+
+<header>
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="logo">Wall<span>ify</span></div>
+
+    <div class="searchBox">
+      <input type="text" id="search" placeholder="Search wallpapers...">
+      <button id="searchBtn">🔍</button>
+    </div>
+
+    <div class="right"><span>About</span></div>
+
+    <div class="uploadBtn" id="uploadHeaderBtn"><span>+ Upload</span></div>
+
+    <div id="profileHeaderBtn">
+      <div class="loginBtn" id="loginHeaderBtn"><span>Login</span></div>
+      <img class="profilePic hidden" id="headerProfilePic" onclick="window.location.href='/profile.html'" title="Go to Profile">
+    </div>
+  </div>
+
+  <!-- CATEGORY BAR -->
+  <div class="categoryBar">
+    <button class="filterBtn">Filters</button>
+    <div id="categories"></div>
+  </div>
+</header>
+
+<!-- MAIN GRID -->
+<div id="grid"></div>
+
+<!-- ═══════════ WALLPAPER MODAL ═══════════ -->
+<div id="modal" class="hidden">
+  <div class="modalContent">
+
+    <!-- Uploader bar (replaces "My Wallpapers" heading) -->
+    <div id="modalUploaderBar" class="modalUploaderBar">
+      <!-- Populated by script.js -->
+    </div>
+
+    <!-- hidden heading (kept for backward compat but hidden via CSS) -->
+    <h2 class="modalHeading">My Wallpapers</h2>
+
+    <div class="modalImages">
+      <div class="imgBox">
+        <p>Preview</p>
+        <img id="previewImg">
+      </div>
+      <div class="imgBox">
+        <p>Wallpaper</p>
+        <img id="fullImg">
+        <button id="downloadBtn">Download</button>
+      </div>
+    </div>
+
+    <div id="modalCategories" class="modalCategories"></div>
+    <div id="modalGrid"></div>
+
+    <!-- Rating Section -->
+    <div class="modalRatingSection">
+      <div class="ratingStars" id="ratingStars">
+        <span class="star" data-rating="1">★</span>
+        <span class="star" data-rating="2">★</span>
+        <span class="star" data-rating="3">★</span>
+        <span class="star" data-rating="4">★</span>
+        <span class="star" data-rating="5">★</span>
+      </div>
+      <div class="ratingInfo">
+        <span id="ratingAverage">—</span> (<span id="ratingCount">0</span> ratings)
+      </div>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="modalCommentsSection">
+      <h3>Comments</h3>
+      <div id="commentsList" class="commentsList"></div>
+      <div class="commentForm">
+        <textarea id="commentInput" placeholder="Add a comment..."></textarea>
+        <button id="submitCommentBtn">Post Comment</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ LOGIN MODAL ═══════════ -->
+<div id="loginModal" class="authModalOverlay hidden">
+  <div class="authModalBox">
+    <div class="authModalClose" id="loginModalClose">✕</div>
+    <h2>Welcome to Wallify</h2>
+    <p>Sign in to upload and save wallpapers</p>
+    <div id="googleLoginBtn" style="display:flex;justify-content:center;min-height:44px;"></div>
+  </div>
+</div>
+
+<!-- ═══════════ UPLOAD MODAL ═══════════ -->
+<div id="uploadModal" class="authModalOverlay hidden">
+  <div class="authModalBox uploadModalBox">
+    <div class="authModalClose" id="uploadModalClose">✕</div>
+    <h2>Upload Wallpaper</h2>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+      <div class="uploadField">
+        <label>Preview Image</label>
+        <input type="file" name="preview" accept="image/*" required>
+      </div>
+      <div class="uploadField">
+        <label>Full Image</label>
+        <input type="file" name="full" accept="image/*" required>
+      </div>
+      <div class="uploadField">
+        <label>Category</label>
+        <select id="categorySelect" name="category"></select>
+      </div>
+      <div class="uploadField">
+        <label>Or New Category</label>
+        <input type="text" id="newCategory" placeholder="Type new category...">
+      </div>
+      <div class="uploadField">
+        <label>Description</label>
+        <input type="text" id="description" placeholder="Describe the wallpaper...">
+      </div>
+      <button type="submit" class="uploadSubmitBtn">Upload 🔥</button>
+    </form>
+  </div>
+</div>
+
+<script src="{% static 'js/auth.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/upload.js' %}"></script>
+<script src="{% static 'js/save.js' %}"></script>
+<script src="{% static 'js/comments.js' %}"></script>
+</body>
+</html>
